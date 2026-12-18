@@ -48,6 +48,40 @@ a:hover {
   border-color: var(--cv-light) !important;
   background-color: #fff;
 }
+.card-title {
+  color: var(--cv-navy);
+}
 .card:hover {
   box-shadow: 0 2px 14px rgba(54, 73, 88, 0.1);
+}
+
+/* Outline button */
+.btn-cv-outline {
+  --bs-btn-color: var(--cv-teal);
+  --bs-btn-border-color: var(--cv-teal);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--cv-teal);
+  --bs-btn-hover-border-color: var(--cv-teal);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--cv-dark-teal);
+  --bs-btn-active-border-color: var(--cv-dark-teal);
+}
+
+/* Section labels */
+.ls-wide {
+  letter-spacing: 0.08em;
+}
+
+/* External links */
+.cv-link {
+  color: var(--cv-navy);
+  text-decoration-color: transparent;
+}
+.cv-link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Keep anchored sections clear of the sticky navbar */
+section[id] {
+  scroll-margin-top: 56px;
 }

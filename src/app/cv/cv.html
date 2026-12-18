@@ -1,0 +1,223 @@
+<!-- Bio -->
+<section id="bio" class="py-5 border-bottom">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col">
+        <p class="text-uppercase text-muted small fw-semibold ls-wide mb-2">About</p>
+        <h1 class="display-5 fw-bold mb-1">Oleksandr Kukotin</h1>
+        <p class="fs-5 text-secondary mb-3">Head of IT Department &middot; Junior Java Developer</p>
+        <p class="text-muted" style="max-width: 600px; line-height: 1.8;">
+          A man who has loved computer-related stuff since early childhood.
+          Currently, I feel that I'm stuck at my alma mater and would like to go forward.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Education -->
+<section id="education" class="py-5 border-bottom">
+  <div class="container">
+    <p class="text-uppercase text-muted small fw-semibold ls-wide mb-4">Education</p>
+
+    @for (entry of education; track entry.degree) {
+    <div class="row" [class.mb-4]="!$last">
+      <div class="col-md-8">
+        <h5 class="fw-semibold mb-1">{{ entry.degree }}</h5>
+        <p class="text-secondary mb-1">{{ entry.institution }}</p>
+        <ul class="list-unstyled d-flex flex-wrap gap-1 mt-1 mb-0" aria-label="Key subjects">
+          @for (subject of entry.subjects; track subject) {
+          <li><span class="badge text-bg-light border">{{ subject }}</span></li>
+          }
+        </ul>
+      </div>
+      <div class="col-md-4 text-md-end">
+        <span class="text-muted small">{{ entry.period }}</span>
+      </div>
+    </div>
+    }
+
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience" class="py-5 border-bottom">
+  <div class="container">
+    <p class="text-uppercase text-muted small fw-semibold ls-wide mb-4">Experience</p>
+
+    <div class="row mb-4">
+      <div class="col-md-8">
+        <h5 class="fw-semibold mb-1">Head of IT Department of the Scientific Library</h5>
+        <p class="text-secondary mb-2">The Bohdan Khmelnytsky National University of Cherkasy</p>
+        <ul class="text-muted ps-3 mb-0">
+          <li>Provide rapid hardware and software support for library staff</li>
+          <li>Maintain and administer the local network infrastructure</li>
+          <li>Manage and service the computer park across the library</li>
+        </ul>
+      </div>
+      <div class="col-md-4 text-md-end">
+        <span class="text-muted small">2021 – Present</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-8">
+        <h5 class="fw-semibold mb-1">Team Lead — Accounts Service Automation</h5>
+        <p class="text-secondary mb-2">Freelance</p>
+        <ul class="text-muted ps-3 mb-0">
+          <li>Managed a remote team of 12 people under tight deadlines in a high-pressure environment</li>
+          <li>Optimised team workflows and internal processes to improve coordination and throughput</li>
+        </ul>
+      </div>
+      <div class="col-md-4 text-md-end">
+        <span class="text-muted small">2026.01 – 2026.03</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects" class="py-5 border-bottom">
+  <div class="container">
+    <p class="text-uppercase text-muted small fw-semibold ls-wide mb-4">Projects</p>
+    <div class="row g-3">
+
+      <div class="col-md-6">
+        <div class="card h-100 border">
+          <div class="card-body">
+            <h5 class="card-title fw-semibold"><a href="https://github.com/OleksandrKukotin/j-owl" target="_blank" rel="noopener noreferrer" class="cv-link">J-Owl</a></h5>
+            <p class="card-text text-muted small mb-3">
+              A Lucene-powered search engine for developer documentation and API references — cuts through SEO noise to surface official docs via a web crawler, full-text search with relevance ranking, and a REST API with an Angular frontend.
+            </p>
+            <div class="d-flex flex-wrap gap-1">
+              <span class="badge text-bg-light border">Java</span>
+              <span class="badge text-bg-light border">Spring Boot</span>
+              <span class="badge text-bg-light border">Apache Lucene</span>
+              <span class="badge text-bg-light border">Angular</span>
+              <span class="badge text-bg-light border">Docker</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card h-100 border">
+          <div class="card-body">
+            <h5 class="card-title fw-semibold"><a href="https://github.com/OleksandrKukotin/winter-ioc" target="_blank" rel="noopener noreferrer" class="cv-link">Winter IoC</a></h5>
+            <p class="card-text text-muted small mb-3">An educational dependency injection container for Java that demonstrates how Spring works under the hood — implementing classpath scanning, constructor injection, lifecycle hooks, and AOP progressively across five stages.</p>
+            <div class="d-flex flex-wrap gap-1">
+              <span class="badge text-bg-light border">Java</span>
+              <span class="badge text-bg-light border">IoC / DI</span>
+              <span class="badge text-bg-light border">AOP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card h-100 border">
+          <div class="card-body">
+            <h5 class="card-title fw-semibold"><a href="https://github.com/OleksandrKukotin/BookWise-ILS" target="_blank" rel="noopener noreferrer" class="cv-link">BookWise ILS</a></h5>
+            <p class="card-text text-muted small mb-3">An integrated library system with user authentication, role-based access control, and full CRUD operations. GeekHub coursework — 85%+ test coverage with Spring Security, SQL injection and XSS protection.</p>
+            <div class="d-flex flex-wrap gap-1">
+              <span class="badge text-bg-light border">Java</span>
+              <span class="badge text-bg-light border">Spring Boot</span>
+              <span class="badge text-bg-light border">PostgreSQL</span>
+              <span class="badge text-bg-light border">TestContainers</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills" class="py-5 border-bottom">
+  <div class="container">
+    <p class="text-uppercase text-muted small fw-semibold ls-wide mb-4">Skills</p>
+    <div class="row g-4">
+
+      <div class="col-sm-6 col-md-3">
+        <p class="text-uppercase text-muted small fw-semibold mb-2" style="font-size: 0.7rem;">Languages</p>
+        <div class="d-flex flex-wrap gap-2">
+          <span class="badge text-bg-light border text-dark">Java</span>
+          <span class="badge text-bg-light border text-dark">SQL</span>
+          <span class="badge text-bg-light border text-dark">Ukrainian (native)</span>
+          <span class="badge text-bg-light border text-dark">English (B1)</span>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-md-3">
+        <p class="text-uppercase text-muted small fw-semibold mb-2" style="font-size: 0.7rem;">Frameworks</p>
+        <div class="d-flex flex-wrap gap-2">
+          <span class="badge text-bg-light border text-dark">Spring Boot</span>
+          <span class="badge text-bg-light border text-dark">Spring Security</span>
+          <span class="badge text-bg-light border text-dark">Spring Data JPA</span>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-md-3">
+        <p class="text-uppercase text-muted small fw-semibold mb-2" style="font-size: 0.7rem;">Tools</p>
+        <div class="d-flex flex-wrap gap-2">
+          <span class="badge text-bg-light border text-dark">Git</span>
+          <span class="badge text-bg-light border text-dark">Maven</span>
+          <span class="badge text-bg-light border text-dark">Postman</span>
+          <span class="badge text-bg-light border text-dark">Docker</span>
+          <span class="badge text-bg-light border text-dark">Linux</span>
+          <span class="badge text-bg-light border text-dark">Claude Code</span>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-md-3">
+        <p class="text-uppercase text-muted small fw-semibold mb-2" style="font-size: 0.7rem;">Testing</p>
+        <div class="d-flex flex-wrap gap-2">
+          <span class="badge text-bg-light border text-dark">JUnit</span>
+          <span class="badge text-bg-light border text-dark">Mockito</span>
+          <span class="badge text-bg-light border text-dark">TestContainers</span>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-md-3">
+        <p class="text-uppercase text-muted small fw-semibold mb-2" style="font-size: 0.7rem;">Other</p>
+        <div class="d-flex flex-wrap gap-2">
+          <span class="badge text-bg-light border text-dark">Agentic AI development</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-5">
+  <div class="container">
+    <p class="text-uppercase text-muted small fw-semibold ls-wide mb-4">Contact</p>
+    <div class="d-flex flex-column gap-3">
+
+      <div class="d-flex align-items-center gap-3">
+        <span class="contact-label text-uppercase text-muted fw-semibold">Email</span>
+        <a href="mailto:oleksandr.kukotin@gmail.com" class="text-dark link-underline-light">
+          oleksandr.kukotin@gmail.com
+        </a>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <span class="contact-label text-uppercase text-muted fw-semibold">GitHub</span>
+        <a href="https://github.com/OleksandrKukotin" target="_blank" rel="noopener noreferrer" class="cv-link">
+          https://github.com/OleksandrKukotin
+        </a>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <span class="contact-label text-uppercase text-muted fw-semibold">LinkedIn</span>
+        <a href="https://www.linkedin.com/in/oleksandr-kukotin/" target="_blank" rel="noopener noreferrer" class="cv-link">
+          https://www.linkedin.com/in/oleksandr-kukotin
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>

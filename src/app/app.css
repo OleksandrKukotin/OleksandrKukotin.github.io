@@ -1,4 +1,12 @@
-.ls-wide { letter-spacing: 0.08em; }
+/* Keep the footer at the bottom on short pages */
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+main {
+  flex: 1;
+}
 
 /* Navbar */
 .cv-navbar {
@@ -7,7 +15,8 @@
 .cv-navbar .nav-link {
   color: rgba(201, 228, 202, 0.8);
 }
-.cv-navbar .nav-link:hover {
+.cv-navbar .nav-link:hover,
+.cv-navbar .nav-link.active {
   color: #c9e4ca;
 }
 .cv-navbar .navbar-brand {
@@ -19,21 +28,4 @@
   background-color: #364958;
   color: rgba(201, 228, 202, 0.6);
   border-top: none;
-}
-
-/* External links */
-.cv-link {
-  color: #364958;
-  text-decoration-color: transparent;
-}
-.cv-link:hover {
-  text-decoration-color: currentColor;
-}
-
-/* Contact */
-.contact-label {
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  width: 70px;
-  color: #87bba2;
 }

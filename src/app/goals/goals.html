@@ -1,0 +1,22 @@
+<section class="py-5">
+  <div class="container">
+    <p class="text-uppercase text-muted small fw-semibold ls-wide mb-2">Wishlist</p>
+    <h1 class="display-6 fw-bold mb-2">Goals</h1>
+    <p class="text-muted mb-4" style="max-width: 600px;">Things I want to learn, build and achieve.</p>
+
+    @for (goal of goals; track goal.title) {
+    <div class="py-3" [class.border-bottom]="!$last">
+      <div class="row">
+        <div class="col-md-8">
+          <h5 class="fw-semibold mb-1">{{ goal.title }}</h5>
+          <p class="text-muted small mb-1">{{ goal.note }}</p>
+          <span class="badge text-bg-light border">{{ goal.category }}</span>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <span class="text-muted small">{{ goal.status }}</span>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+</section>
