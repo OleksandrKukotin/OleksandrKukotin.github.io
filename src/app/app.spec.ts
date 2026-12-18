@@ -31,6 +31,7 @@ describe('App', () => {
     const button = page.querySelector<HTMLAnchorElement>('a.btn');
     expect(button?.textContent).toContain('Where to find');
     expect(button?.target).toBe('_blank');
+    expect(page.textContent).toContain('Wanted');
   });
 
   it('should render the goals page', async () => {
