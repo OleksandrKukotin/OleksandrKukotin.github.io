@@ -17,6 +17,8 @@ jobs:
           node-version: '20'
       - run: npm ci
       - run: npx ng build --base-href /
+      # GitHub Pages has no SPA fallback; serve the app for deep links like /gifts
+      - run: cp dist/portfolio/browser/index.html dist/portfolio/browser/404.html
       - uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.ACCESS_TOKEN }}
