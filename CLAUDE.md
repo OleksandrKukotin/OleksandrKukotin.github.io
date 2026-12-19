@@ -27,7 +27,7 @@ Routed app with a shell component and one component per page:
 
 - `src/app/app.ts` / `app.html` — shell: navbar, `<router-outlet>`, footer. CV nav links use `routerLink="/"` with `fragment`, so they work from any page
 - `src/app/app.routes.ts` — `''` → CV, `gifts`, `goals`; unknown paths redirect to `''`. Anchor scrolling is enabled in `app.config.ts`
-- `src/app/cv/` — the CV page: Bio, Education, Experience, Projects, Skills, Contact
+- `src/app/cv/` — the CV page: Bio, Education, Experience, Projects, Skills, Contact. `cv.css` holds the contact label style (`.contact-label`)
 - `src/app/gifts/` — gift wishlist; items are the `gifts` array in `gifts.ts`
 - `src/app/goals/` — goals wishlist; items are the `goals` array in `goals.ts`
 - `src/app/app.css` — shell styles: navbar (`.cv-navbar`), footer (`.cv-footer`)
