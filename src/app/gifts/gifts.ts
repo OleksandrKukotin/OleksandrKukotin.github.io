@@ -31,7 +31,7 @@ export class Gifts {
     {
       name: 'Kuroshitsuji (Black Butler) manga by Yana Toboso',
       category: 'Comics & manga',
-      note: 'Mal\'opus edition, starting from volume 3.',
+      note: 'Mal\'opus edition. I have volumes 1-2.',
       status: 'Wanted',
       link: 'https://malopus.com.ua/yana-toboso/',
     },
@@ -45,7 +45,7 @@ export class Gifts {
     {
       name: 'Fullmetal Alchemist manga by Hiromu Arakawa',
       category: 'Comics & manga',
-      note: 'Nasha Idea edition, starting from volume 5.',
+      note: 'Nasha Idea edition. I have volumes 1-4.',
       status: 'Wanted',
       link: 'https://nashaidea.com/?pa_attr_series%5B0%5D=284',
     },
@@ -87,7 +87,7 @@ export class Gifts {
     {
       name: 'Berserk manga by Kentaro Miura',
       category: 'Comics & manga',
-      note: 'Nasha Idea Ukrainian edition, starting from volume 2.',
+      note: 'Nasha Idea Ukrainian edition. I have volume 1.',
       status: 'Wanted',
       link: 'https://nashaidea.com/product-category/manga/?pa_attr_series%5B%5D=515',
     },
