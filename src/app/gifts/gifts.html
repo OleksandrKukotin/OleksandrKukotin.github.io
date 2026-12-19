@@ -3,6 +3,12 @@
     <p class="text-uppercase text-muted small fw-semibold ls-wide mb-2">Wishlist</p>
     <h1 class="display-6 fw-bold mb-2">Gifts</h1>
     <p class="text-muted mb-4" style="max-width: 600px;">Things I'd be happy to receive.</p>
+    @if (reservations.enabled) {
+    <p class="text-muted small mb-4" style="max-width: 600px;">
+      Planning to get something? Reserve it so nobody else buys the same thing. Reservations are anonymous,
+      and only the browser you reserved from can cancel one.
+    </p>
+    }
 
     @for (section of sections; track section.category) {
     <h2 class="h5 fw-semibold mt-5 mb-3">{{ section.category }}</h2>
@@ -13,13 +19,23 @@
           <div class="card-body d-flex flex-column">
             <div class="d-flex justify-content-between align-items-start gap-2">
               <h5 class="card-title fw-semibold">{{ gift.name }}</h5>
-              <span class="text-muted small text-nowrap">{{ gift.status }}</span>
+              <span class="text-muted small text-nowrap">{{ reservedByMe(gift) ? 'Reserved by you' : status(gift) }}</span>
             </div>
             <p class="card-text text-muted small mb-3">{{ gift.note }}</p>
-            @if (gift.link) {
-            <div class="mt-auto">
+            <div class="mt-auto d-flex flex-wrap gap-2">
+              @if (gift.link) {
               <a [href]="gift.link" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-cv-outline">Where to find</a>
+              }
+              @if (reservations.enabled) {
+              @if (reservedByMe(gift)) {
+              <button type="button" class="btn btn-sm btn-link text-muted" [disabled]="busy().has(gift.id)" (click)="cancel(gift)">Cancel reservation</button>
+              } @else if (status(gift) === 'Wanted') {
+              <button type="button" class="btn btn-sm btn-cv-outline" [disabled]="busy().has(gift.id)" (click)="reserve(gift)">Reserve</button>
+              }
+              }
             </div>
+            @if (errors().get(gift.id); as error) {
+            <p class="text-danger small mt-2 mb-0">{{ error }}</p>
             }
           </div>
         </div>
