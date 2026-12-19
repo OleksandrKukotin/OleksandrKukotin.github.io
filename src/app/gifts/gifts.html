@@ -3,7 +3,11 @@
     <p class="text-uppercase text-muted small fw-semibold ls-wide mb-2">Wishlist</p>
     <h1 class="display-6 fw-bold mb-2">Gifts</h1>
     <p class="text-muted mb-4" style="max-width: 600px;">Things I'd be happy to receive.</p>
-    @if (reservations.enabled) {
+    @if (reservations.failed()) {
+    <p class="text-danger small mb-4" style="max-width: 600px;">
+      Couldn't load reservations, so reserving is paused. Please reload the page.
+    </p>
+    } @else if (reservations.enabled) {
     <p class="text-muted small mb-4" style="max-width: 600px;">
       Planning to get something? Reserve it so nobody else buys the same thing. Reservations are anonymous,
       and only the browser you reserved from can cancel one.
@@ -26,7 +30,7 @@
               @if (gift.link) {
               <a [href]="gift.link" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-cv-outline">Where to find</a>
               }
-              @if (reservations.enabled) {
+              @if (reservations.enabled && !reservations.failed()) {
               @if (reservedByMe(gift)) {
               <button type="button" class="btn btn-sm btn-link text-muted" [disabled]="busy().has(gift.id)" (click)="cancel(gift)">Cancel reservation</button>
               } @else if (status(gift) === 'Wanted') {

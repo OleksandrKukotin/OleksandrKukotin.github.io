@@ -171,7 +171,7 @@ export class Gifts {
 
   reservedByMe(gift: Gift): boolean {
     const uid = this.reservations.uid();
-    return uid !== null && this.reservations.byGift().get(gift.id) === uid;
+    return gift.status === 'Wanted' && uid !== null && this.reservations.byGift().get(gift.id) === uid;
   }
 
   reserve(gift: Gift): Promise<void> {
@@ -179,16 +179,22 @@ export class Gifts {
   }
 
   cancel(gift: Gift): Promise<void> {
-    return this.run(gift.id, () => this.reservations.cancel(gift.id), 'Couldn\'t cancel the reservation, please try again.');
+    return this.run(gift.id, () => this.reservations.cancel(gift.id));
   }
 
-  private async run(giftId: string, request: () => Promise<void>, failure: string): Promise<void> {
+  // The rules answer permission-denied when the reservation already exists, anything else is a
+  // connection or sign-in problem.
+  private async run(giftId: string, request: () => Promise<void>, conflict?: string): Promise<void> {
     this.busy.update(busy => new Set(busy).add(giftId));
     this.errors.update(errors => without(errors, giftId));
     try {
       await request();
-    } catch {
-      this.errors.update(errors => new Map(errors).set(giftId, failure));
+    } catch (error) {
+      const message =
+        conflict && (error as { code?: string }).code === 'permission-denied'
+          ? conflict
+          : 'Something went wrong, please check your connection and try again.';
+      this.errors.update(errors => new Map(errors).set(giftId, message));
     } finally {
       this.busy.update(busy => {
         const next = new Set(busy);

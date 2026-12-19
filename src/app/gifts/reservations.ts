@@ -1,6 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 import { initializeApp } from 'firebase/app';
-import { Auth, getAuth, onAuthStateChanged, signInAnonymously } from 'firebase/auth';
+import { Auth, User, getAuth, onAuthStateChanged, signInAnonymously } from 'firebase/auth';
 import {
   Firestore,
   collection,
@@ -21,9 +21,12 @@ export class Reservations {
   // Gift id → uid of the reserver.
   readonly byGift = signal<ReadonlyMap<string, string>>(new Map());
   readonly uid = signal<string | null>(null);
+  // Set when the live listener stops, so the page doesn't offer gifts as free based on stale data.
+  readonly failed = signal(false);
 
   private auth?: Auth;
   private db?: Firestore;
+  private user?: Promise<User>;
 
   constructor() {
     if (!this.enabled) return;
@@ -32,20 +35,33 @@ export class Reservations {
     this.db = getFirestore(app);
     // Only picks up an existing sign-in; visitors are signed in when they first reserve something.
     onAuthStateChanged(this.auth, user => this.uid.set(user?.uid ?? null));
-    onSnapshot(collection(this.db, 'reservations'), snapshot =>
-      this.byGift.set(new Map(snapshot.docs.map(d => [d.id, d.get('uid') as string]))),
+    onSnapshot(
+      collection(this.db, 'reservations'),
+      snapshot => this.byGift.set(new Map(snapshot.docs.map(d => [d.id, d.get('uid') as string]))),
+      () => this.failed.set(true),
     );
   }
 
   async reserve(giftId: string): Promise<void> {
-    const auth = this.auth!;
-    await auth.authStateReady();
-    const user = auth.currentUser ?? (await signInAnonymously(auth)).user;
+    const user = await this.signIn();
     // The rules only allow creating, so this fails if someone else reserved the gift first.
     await setDoc(doc(this.db!, 'reservations', giftId), { uid: user.uid, createdAt: serverTimestamp() });
   }
 
   async cancel(giftId: string): Promise<void> {
     await deleteDoc(doc(this.db!, 'reservations', giftId));
+  }
+
+  // Shared, so reserving several gifts at once signs in only one anonymous user.
+  private signIn(): Promise<User> {
+    const auth = this.auth!;
+    this.user ??= auth
+      .authStateReady()
+      .then(async () => auth.currentUser ?? (await signInAnonymously(auth)).user)
+      .catch(error => {
+        this.user = undefined;
+        throw error;
+      });
+    return this.user;
   }
 }

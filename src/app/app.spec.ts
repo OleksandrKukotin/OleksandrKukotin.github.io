@@ -14,7 +14,7 @@ describe('App', () => {
       providers: [
         provideRouter(routes),
         // Keeps tests away from the real Firebase project.
-        { provide: Reservations, useValue: { enabled: false, byGift: signal(new Map()), uid: signal(null) } },
+        { provide: Reservations, useValue: { enabled: false, byGift: signal(new Map()), uid: signal(null), failed: signal(false) } },
       ],
     }).compileComponents();
   });
@@ -61,13 +61,15 @@ describe('App', () => {
     let byGift: ReturnType<typeof signal<ReadonlyMap<string, string>>>;
     let reserve: ReturnType<typeof vi.fn>;
     let cancel: ReturnType<typeof vi.fn>;
+    let failed: ReturnType<typeof signal<boolean>>;
 
     beforeEach(() => {
-      byGift = signal(new Map([['test-scarf', 'other-uid'], ['test-mug', 'my-uid']]));
+      byGift = signal(new Map([['test-scarf', 'other-uid'], ['test-mug', 'my-uid'], ['test-book', 'my-uid']]));
       reserve = vi.fn(async (giftId: string) => byGift.update(m => new Map(m).set(giftId, 'my-uid')));
       cancel = vi.fn(async () => {});
+      failed = signal(false);
       TestBed.overrideProvider(Reservations, {
-        useValue: { enabled: true, byGift, uid: signal('my-uid'), reserve, cancel },
+        useValue: { enabled: true, byGift, uid: signal('my-uid'), failed, reserve, cancel },
       });
     });
 
@@ -81,6 +83,7 @@ describe('App', () => {
             { id: 'test-scarf', name: 'Test scarf', category: 'Devices', note: '', status: 'Wanted' },
             { id: 'test-mug', name: 'Test mug', category: 'Devices', note: '', status: 'Wanted' },
             { id: 'test-hat', name: 'Test hat', category: 'Devices', note: '', status: 'Received' },
+            { id: 'test-book', name: 'Test book', category: 'Devices', note: '', status: 'Received' },
           ],
         },
       ];
@@ -92,10 +95,23 @@ describe('App', () => {
     it('should only offer reserving gifts nobody has reserved', () => {
       const { cards } = render();
       const buttons = cards.map(card => card.querySelector('button')?.textContent?.trim());
-      expect(buttons).toEqual(['Reserve', undefined, 'Cancel reservation', undefined]);
+      expect(buttons).toEqual(['Reserve', undefined, 'Cancel reservation', undefined, undefined]);
       expect(cards[1].textContent).toContain('Reserved');
       expect(cards[2].textContent).toContain('Reserved by you');
       expect(cards[3].textContent).toContain('Received');
+    });
+
+    it('should let a status set by hand win over the visitor\'s own reservation', () => {
+      const { cards } = render();
+      expect(cards[4].textContent).toContain('Received');
+      expect(cards[4].textContent).not.toContain('Reserved by you');
+    });
+
+    it('should pause reserving when reservations can\'t be loaded', () => {
+      failed.set(true);
+      const { fixture, cards } = render();
+      expect(cards.some(card => card.querySelector('button'))).toBe(false);
+      expect((fixture.nativeElement as HTMLElement).textContent).toContain('Couldn\'t load reservations');
     });
 
     it('should reserve a gift and then offer to cancel it', async () => {
@@ -115,11 +131,19 @@ describe('App', () => {
     });
 
     it('should explain when someone else reserved the gift first', async () => {
-      reserve.mockRejectedValue(new Error('permission-denied'));
+      reserve.mockRejectedValue({ code: 'permission-denied' });
       const { fixture, cards } = render();
       cards[0].querySelector('button')!.click();
       await fixture.whenStable();
       expect(cards[0].querySelector('.text-danger')?.textContent).toContain('someone may have just taken it');
+    });
+
+    it('should not blame other visitors for a connection problem', async () => {
+      reserve.mockRejectedValue({ code: 'unavailable' });
+      const { fixture, cards } = render();
+      cards[0].querySelector('button')!.click();
+      await fixture.whenStable();
+      expect(cards[0].querySelector('.text-danger')?.textContent).toContain('check your connection');
     });
   });
 
