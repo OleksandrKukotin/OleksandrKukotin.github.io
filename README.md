@@ -1,59 +1,41 @@
-# Portfolio
+# OleksandrKukotin.github.io
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.6.
+My personal site: a CV plus two wishlists, live at **https://oleksandrkukotin.github.io**.
 
-## Development server
+- **`/`**: CV with bio, education, experience, projects, skills and contacts
+- **`/gifts`**: gift wishlist where visitors can anonymously reserve a gift, so two people don't buy the same thing
+- **`/goals`**: goals wishlist
 
-To start a local development server, run:
+Built with Angular 21 (standalone components) and Bootstrap 5.3, and hosted on GitHub Pages. Gift reservations are stored in Firebase (Firestore with anonymous Auth).
 
-```bash
-ng serve
-```
+## Development
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Requires Node 24.12 or newer.
 
 ```bash
-ng generate component component-name
+npm ci
+npm start       # dev server at http://localhost:4200
+npm test        # unit tests (Vitest)
+npm run build   # production build into dist/portfolio/browser/
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Editing the wishlists
 
-```bash
-ng generate --help
-```
+- Gifts are the `gifts` array in `src/app/gifts/gifts.ts`. Every gift needs a unique `id` (lowercase letters, digits and dashes). Reservations are stored under that `id`, so keep it unchanged when renaming a gift.
+- A gift's `status` can be set by hand to `Reserved` or `Received`, which overrides any visitor reservation.
+- Goals are the `goals` array in `src/app/goals/goals.ts`.
 
-## Building
+## Gift reservations
 
-To build the project run:
+- Visitors are signed in anonymously, so only the browser that reserved a gift can cancel it.
+- Access is controlled by `firestore.rules`. After editing that file, paste it into the Firebase console under Firestore Database → Rules, or run `firebase deploy --only firestore:rules`.
+- The web config in `src/app/firebase.config.ts` is public by design. The API key only works from this site and `localhost:4200`.
+- If a visitor loses their browser data and can't cancel a reservation, delete it in the Firebase console under Firestore Database → `reservations`.
 
-```bash
-ng build
-```
+## Deployment
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Every push to `main` runs `.github/workflows/deploy.yml`. It builds the site and publishes it to the `gh-pages` branch, which GitHub Pages serves. The workflow also copies `index.html` to `404.html`, so direct links like `/gifts` work.
 
-## Running unit tests
+## License
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+[MIT](LICENSE)
